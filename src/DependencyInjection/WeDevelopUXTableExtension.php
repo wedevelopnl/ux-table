@@ -96,6 +96,8 @@ final class WeDevelopUXTableExtension extends Extension implements PrependExtens
             return false;
         }
 
-        return is_file($bundlesMetadata['FrameworkBundle']['path'].'/Resources/config/asset_mapper.php');
+        // From Symfony 8.2, AssetMapper has its own bundle
+        return isset($bundlesMetadata['AssetMapperBundle'])
+            || is_file($bundlesMetadata['FrameworkBundle']['path'].'/Resources/config/asset_mapper.php');
     }
 }
